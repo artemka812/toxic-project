@@ -6,3 +6,10 @@ data/
 .env
 .omx/
 *.log
+work/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+coverage.json
+*.tmp

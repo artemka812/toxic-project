@@ -223,7 +223,11 @@ function renderChat(page) {
     if (forceBottom || nearBottom) messagesNode.scrollTop = messagesNode.scrollHeight;
   }
   function addMessage(message, forceBottom = false) {
-    if (!message || !Number.isInteger(message.id) || messages.has(message.id)) return;
+    if (!message || !Number.isInteger(message.id)) return;
+    if (messages.has(message.id)) {
+      if (forceBottom) renderMessages(true);
+      return;
+    }
     messages.set(message.id, message);
     renderMessages(forceBottom);
   }
