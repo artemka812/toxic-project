@@ -179,4 +179,13 @@ git log --graph --oneline --decorate --all
 
 В поставляемом архиве `project-history.bundle` хранит коммиты и теги. Чтобы восстановить отдельный репозиторий вместе с историей, из распакованной папки выполните `git clone project-history.bundle ../tiho-with-history`. Готовый локальный проект уже содержит `.git`.
 
-Удалённый репозиторий не задан. Конфигурация `.github/workflows/tests.yml` подготовлена для GitHub Actions на Windows и Ubuntu; облачный запуск пока не выполнялся. Открытая лицензия на распространение самого проекта отдельно не назначена.
+Удалённый репозиторий — [artemka812/toxic-project](https://github.com/artemka812/toxic-project). Получить проект вместе с историей можно командой:
+
+```powershell
+git clone https://github.com/artemka812/toxic-project.git
+cd toxic-project
+```
+
+Сохранённые этапы 2, 3 и 8 декабря описаны в [хронологии разработки](docs/development-history.md). Даты старых архивов и даты Git-коммитов указаны отдельно.
+
+Конфигурация `.github/workflows/tests.yml` запускает проверки на Windows и Ubuntu. Статус облачных прогонов доступен на [странице GitHub Actions](https://github.com/artemka812/toxic-project/actions). Открытая лицензия на распространение самого проекта отдельно не назначена.
