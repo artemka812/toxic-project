@@ -13,7 +13,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import BASE_DIR, DB_PATH
 from app.database import connect, init_db
-from app.errors import AuthError, InputError, PermissionDenied, SendError
+from app.errors import AIModerationUnavailable, AuthError, InputError, PermissionDenied, SendError
 from app.filter.matcher import prepare_patterns
 from app.realtime import ConnectionManager
 from app.repositories.rules import get_active_rules
@@ -64,6 +64,11 @@ def create_app(database_path=None) -> FastAPI:
         logger.warning("Ошибка обработки сообщения", exc_info=exc)
         return JSONResponse({"detail": "Не удалось отправить сообщение. Попробуйте ещё раз."}, status_code=500)
 
+    @application.exception_handler(AIModerationUnavailable)
+    async def ai_unavailable(request, exc):
+        logger.warning("Проверка OpenAI недоступна: %s", exc.code)
+        return JSONResponse({"detail": "Не удалось проверить сообщение через ИИ. Попробуйте позже."}, status_code=503)
+
     @application.exception_handler(RequestValidationError)
     async def validation_failed(request, exc):
         return JSONResponse({"detail": "Проверьте поля запроса и их формат"}, status_code=400)
@@ -97,6 +102,11 @@ def create_app(database_path=None) -> FastAPI:
     @application.get("/api/health", tags=["Система"])
     def health():
         return {"status": "ok"}
+
+    @application.get("/api/filter-status", tags=["Система"])
+    def filter_status():
+        from app.services.ai_moderation import settings
+        return {"ai_enabled": settings()[0]}
 
     static_path = BASE_DIR / "static"
     static_path.mkdir(exist_ok=True)

@@ -5,6 +5,12 @@ from app.database import connect, init_db
 from app.services.auth_service import register_user
 
 
+@pytest.fixture(autouse=True)
+def disable_real_ai_requests(monkeypatch):
+    """Локальный ключ никогда не используется при автоматических тестах."""
+    monkeypatch.setenv("TOXIC_CHAT_AI_ENABLED", "0")
+
+
 @pytest.fixture
 def db_path(tmp_path):
     return tmp_path / "chat.db"

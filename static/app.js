@@ -1,3 +1,11 @@
+function announceAI(container) {
+  request("/api/filter-status").then(status => {
+    if (status.ai_enabled && container?.isConnected) {
+      container.append(document.createTextNode(" Сообщения передаются OpenAI для проверки до публикации."));
+    }
+  }).catch(() => {});
+}
+
 "use strict";
 
 const app = document.querySelector("#app");
@@ -107,6 +115,7 @@ function renderAuth(register, initialMessage = "") {
   document.title = `${register ? "Регистрация" : "Вход"} — Тихо`;
   app.innerHTML = `<div class="auth-layout"><aside class="auth-story">${brand()}<div class="auth-copy"><div class="eyebrow">пространство для общения</div><h1>Хороший разговор<br>начинается с уважения.</h1><p>Общий чат с автоматической фильтрацией: мат маскируется, угрозы блокируются. Можно сосредоточиться на диалоге.</p><div class="auth-features"><div class="auth-feature">${icon("chat")}Общение в реальном времени</div><div class="auth-feature">${icon("shield")}Проверка до публикации</div><div class="auth-feature">${icon("rules")}Понятные правила фильтрации</div></div></div><div class="auth-foot">Меньше шума. Больше смысла.</div></aside><main class="auth-content"><div class="auth-card"><div class="eyebrow">рады вас видеть</div><h2>${register ? "Присоединяйтесь к диалогу" : "С возвращением"}</h2><p class="auth-intro">${register ? "Создайте аккаунт, чтобы читать и отправлять сообщения в общем чате." : "Войдите в аккаунт, чтобы продолжить общение."}</p><div id="auth-success" class="success-box" role="status" hidden></div><div id="auth-error" class="error-box" role="alert" hidden></div><form id="auth-form"><div class="field"><label for="username">Имя пользователя</label><input id="username" name="username" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="Например, alex" spellcheck="false" autocapitalize="none"><small>3–20 символов: латиница, цифры и знак _</small></div><div class="field"><label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="${register ? "new-password" : "current-password"}" required ${register ? 'minlength="6"' : ""} maxlength="128" placeholder="${register ? "Не менее 6 символов" : "Введите пароль"}"></div>${register ? '<div class="field"><label for="confirm">Повторите пароль</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Ещё раз, для проверки"></div>' : ""}<button class="btn btn-primary" type="submit" id="auth-submit">${register ? "Создать аккаунт" : "Войти"}</button></form><p class="auth-switch">${register ? 'Уже есть аккаунт? <a href="/login" data-route>Войти</a>' : 'Впервые здесь? <a href="/register" data-route>Создать аккаунт</a>'}</p><div class="auth-policy">${icon("shield")}<span>Фильтр включён автоматически. Он не учитывает регистр и распознаёт типичные замены букв цифрами, символами и латиницей.</span></div></div></main></div>`;
   if (initialMessage) { const box = document.querySelector("#auth-success"); box.textContent = initialMessage; box.hidden = false; }
+  announceAI(document.querySelector(".auth-policy span"));
   const form = document.querySelector("#auth-form");
   const errorBox = document.querySelector("#auth-error");
   const button = document.querySelector("#auth-submit");
@@ -172,6 +181,7 @@ function renderRoute() {
 
 function renderChat(page) {
   page.innerHTML = `<div class="chat-head"><div class="room-label"><div class="room-icon" aria-hidden="true">#</div><div><h2>Общий чат</h2><p>Один разговор — разные взгляды</p></div></div><span class="connection" id="connection" role="status">Подключаемся…</span></div><div class="chat-card"><div class="chat-banner">${icon("shield")}Фильтр включён: мат маскируется, угрозы блокируются.</div><div id="messages" class="message-list" role="log" aria-label="Сообщения общего чата" aria-live="polite" aria-relevant="additions"><div class="page-load"><span class="spinner" aria-label="Загрузка сообщений"></span></div></div><form class="composer" id="message-form"><div class="error-box" id="send-error" role="alert" hidden></div><div class="success-box" id="send-note" role="status" hidden></div><label for="message" class="sr-only">Ваше сообщение</label><div class="composer-row"><textarea id="message" name="text" rows="1" placeholder="Напишите сообщение…" maxlength="5000" aria-describedby="message-hint message-count"></textarea><button class="btn btn-primary" id="send-button" type="submit" aria-label="Отправить сообщение">Отправить${icon("send")}</button></div><div class="composer-hints"><span id="message-hint">Enter — отправить · Shift + Enter — новая строка</span><span id="message-count">0 / 500</span></div></form></div><p class="chat-footer">Фильтр распознаёт типичные замены букв цифрами, символами и латиницей, независимо от регистра.</p>`;
+  announceAI(document.querySelector(".chat-banner"));
   const generation = state.generation;
   const messagesNode = document.querySelector("#messages");
   const form = document.querySelector("#message-form");

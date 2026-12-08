@@ -12,14 +12,14 @@ class Rule:
 
 @dataclass(frozen=True)
 class Match:
-    rule_id: int
+    rule_id: int | None
     start: int           # позиция начала в исходной строке
     end: int             # позиция конца (не включительно)
 
 
 @dataclass(frozen=True)
 class TriggeredRule:
-    rule_id: int
+    rule_id: int | None
     category: str
     action: str
 
