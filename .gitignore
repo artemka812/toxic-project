@@ -9,7 +9,7 @@ data/
 work/
 .coverage
 .coverage.*
-htmlcov/
-coverage.xml
-coverage.json
+/htmlcov/
+/coverage.xml
+/coverage.json
 *.tmp

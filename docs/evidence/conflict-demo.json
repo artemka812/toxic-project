@@ -1,0 +1,98 @@
+{
+  "kind": "Реальное учебное слияние в изолированном клоне",
+  "conflicted_file": "<<<<<<< HEAD\nПроверка: вход, чат, проверка фильтра.\n=======\nПроверка: вход, чат, отправка сообщения.\n>>>>>>> demo/message-check\n",
+  "resolved_file": "Проверка: вход, чат, отправка сообщения, проверка фильтра.\n",
+  "graph": "*   204657e docs: совместить оба сценария после конфликта\n|\\  \n| * bfa96ef docs: добавить проверку отправки\n* | 2c5e2a8 docs: добавить проверку фильтра\n|/  \n* 84d56ce docs: задать общий сценарий проверки\n* e215574 fix: сохранять прокрутку при повторной доставке сообщения\n* ed39f50 feat: добавить сетевой запуск чата и проверку порта\n* 4437c19 chore: сохранить исходное состояние чата\n",
+  "commands": [
+    {
+      "command": "git clone --no-hardlinks C:\\Users\\forzy\\Documents\\Codex\\2026-12-02\\02-12-2026-17-23-3\\outputs\\toxic-chat C:\\Users\\forzy\\Documents\\Codex\\2026-12-02\\02-12-2026-17-23-3\\work\\git-conflict-demo",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Cloning into 'C:\\Users\\forzy\\Documents\\Codex\\2026-12-02\\02-12-2026-17-23-3\\work\\git-conflict-demo'...\ndone.\n"
+    },
+    {
+      "command": "git switch -c demo/main",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Switched to a new branch 'demo/main'\n"
+    },
+    {
+      "command": "git add workflow-note.md",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git commit -m docs: задать общий сценарий проверки",
+      "exit_code": 0,
+      "stdout": "[demo/main 84d56ce] docs: задать общий сценарий проверки\n 1 file changed, 1 insertion(+)\n create mode 100644 workflow-note.md\n",
+      "stderr": ""
+    },
+    {
+      "command": "git switch -c demo/message-check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Switched to a new branch 'demo/message-check'\n"
+    },
+    {
+      "command": "git add workflow-note.md",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git commit -m docs: добавить проверку отправки",
+      "exit_code": 0,
+      "stdout": "[demo/message-check bfa96ef] docs: добавить проверку отправки\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      "stderr": ""
+    },
+    {
+      "command": "git switch demo/main",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Switched to branch 'demo/main'\n"
+    },
+    {
+      "command": "git add workflow-note.md",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git commit -m docs: добавить проверку фильтра",
+      "exit_code": 0,
+      "stdout": "[demo/main 2c5e2a8] docs: добавить проверку фильтра\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+      "stderr": ""
+    },
+    {
+      "command": "git merge demo/message-check",
+      "exit_code": 1,
+      "stdout": "Auto-merging workflow-note.md\nCONFLICT (content): Merge conflict in workflow-note.md\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+      "stderr": ""
+    },
+    {
+      "command": "git add workflow-note.md",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git commit -m docs: совместить оба сценария после конфликта",
+      "exit_code": 0,
+      "stdout": "[demo/main 204657e] docs: совместить оба сценария после конфликта\n",
+      "stderr": ""
+    },
+    {
+      "command": "git log --graph --oneline --all -12",
+      "exit_code": 0,
+      "stdout": "*   204657e docs: совместить оба сценария после конфликта\n|\\  \n| * bfa96ef docs: добавить проверку отправки\n* | 2c5e2a8 docs: добавить проверку фильтра\n|/  \n* 84d56ce docs: задать общий сценарий проверки\n* e215574 fix: сохранять прокрутку при повторной доставке сообщения\n* ed39f50 feat: добавить сетевой запуск чата и проверку порта\n* 4437c19 chore: сохранить исходное состояние чата\n",
+      "stderr": ""
+    },
+    {
+      "command": "git bundle create C:\\Users\\forzy\\Documents\\Codex\\2026-12-02\\02-12-2026-17-23-3\\work\\evidence\\conflict-demo.bundle --all",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

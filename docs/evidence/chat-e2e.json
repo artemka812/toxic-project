@@ -1,0 +1,44 @@
+{
+  "started_at": "2026-12-08T08:04:32+00:00",
+  "transport": "real TCP HTTP and WebSocket, Uvicorn child process",
+  "database": "isolated temporary SQLite; removed after verification",
+  "checks": [
+    {
+      "name": "independent_sessions",
+      "status": "passed",
+      "detail": "Two registered users with separate HTTP cookie jars"
+    },
+    {
+      "name": "bidirectional_delivery",
+      "status": "passed",
+      "detail": "Both users receive both publications with session-derived authors"
+    },
+    {
+      "name": "masked_delivery",
+      "status": "passed",
+      "detail": "HTTP and both sockets receive only 'Это ***!' with filtered marker"
+    },
+    {
+      "name": "blocked_not_published",
+      "status": "passed",
+      "detail": "422 BLOCK; no publication on either socket; history remains exactly three safe messages"
+    },
+    {
+      "name": "author_spoof_rejected",
+      "status": "passed",
+      "detail": "HTTP 400 rejects client-supplied author/user_id"
+    },
+    {
+      "name": "logout_isolation",
+      "status": "passed",
+      "detail": "Logged-out socket closes with 1008 and HTTP returns 401; other user can still send"
+    },
+    {
+      "name": "restart_persistence",
+      "status": "passed",
+      "detail": "Four safe messages and the user account survive an actual process restart"
+    }
+  ],
+  "status": "passed",
+  "duration_seconds": 49.156
+}

@@ -1,0 +1,20 @@
+DEFECT: expired HTTP session continued receiving WebSocket publications.
+ENVIRONMENT: real Uvicorn TCP server; isolated temporary SQLite and fictitious users.
+CAUSE: the session was checked only on inbound heartbeat or a 20-second receive timeout; broadcast did not validate recipients.
+FIX: before every broadcast, one SQLite SELECT validates all recipient session tokens in a worker thread. Expired recipients close with policy code 1008. Storage failures cancel delivery without raising an HTTP 500 after the message commit.
+
+COMMAND: .venv\Scripts\python.exe work/evidence/defects/probe_ws_expiry.py before
+{
+  "phase": "before",
+  "expired_session_http_me": 401,
+  "other_user_http_send": 201,
+  "expired_socket_received": "Message after expiration"
+}
+
+COMMAND: .venv\Scripts\python.exe work/evidence/defects/probe_ws_expiry.py after
+{
+  "phase": "after",
+  "expired_session_http_me": 401,
+  "other_user_http_send": 201,
+  "expired_socket_close_code": 1008
+}

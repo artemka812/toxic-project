@@ -1,0 +1,17 @@
+diff --git a/static/app.js b/static/app.js
+index 74ba051..a30d116 100644
+--- a/static/app.js
++++ b/static/app.js
+@@ -223,7 +223,11 @@ function renderChat(page) {
+     if (forceBottom || nearBottom) messagesNode.scrollTop = messagesNode.scrollHeight;
+   }
+   function addMessage(message, forceBottom = false) {
+-    if (!message || !Number.isInteger(message.id) || messages.has(message.id)) return;
++    if (!message || !Number.isInteger(message.id)) return;
++    if (messages.has(message.id)) {
++      if (forceBottom) renderMessages(true);
++      return;
++    }
+     messages.set(message.id, message);
+     renderMessages(forceBottom);
+   }

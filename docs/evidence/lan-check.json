@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "address_kind": "loopback",
+      "health": 200,
+      "page": 200
+    },
+    {
+      "address_kind": "local_interface",
+      "health": 200,
+      "page": 200
+    }
+  ],
+  "scope": "requests from this computer through its loopback and LAN interface; no second physical device"
+}

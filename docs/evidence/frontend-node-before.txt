@@ -1,0 +1,38 @@
+✔ a new message is inserted and rendered once (5.4654ms)
+✔ a duplicate WebSocket message does not insert or render twice (2.1129ms)
+✖ a POST response following WebSocket delivery still requests forced scrolling (4.5027ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.6082
+
+✖ failing tests:
+
+test at outputs\toxic-chat\tests\chat_ui_logic.test.cjs:38:1
+✖ a POST response following WebSocket delivery still requests forced scrolling (4.5027ms)
+  AssertionError [ERR_ASSERTION]: forceBottom must survive duplicate delivery
+  + actual - expected
+  
+  + []
+  - [
+  -   true
+  - ]
+  
+      at TestContext.<anonymous> (C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\tests\chat_ui_logic.test.cjs:43:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

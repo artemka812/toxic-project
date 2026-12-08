@@ -1,0 +1,118 @@
+DEFECT: invalid network port accepted by the launcher
+CAUSE: argparse used type=int without validating the supported application range 1..65535.
+BEFORE: port 65536 reached Uvicorn and raised OverflowError after application startup; port 0 started a server and advertised an unusable port-zero URL.
+CHANGE: validate the port range before preparing the environment or starting Uvicorn.
+
+DEFECT: network-port
+BEFORE COMMAND: .venv\Scripts\python.exe run.py --port 65536 --no-browser
+BEFORE ENV: TOXIC_CHAT_DB=work/evidence/defects/before-invalid-port.db (isolated evidence database)
+BEFORE EXIT CODE: 1
+BEFORE STDOUT:
+
+Тихо — чат с фильтрацией сообщений
+http://127.0.0.1:65536
+Остановка: Ctrl+C
+
+
+BEFORE STDERR:
+INFO:     Started server process [2920]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\server.py", line 90, in serve
+    await self._serve(sockets)
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\server.py", line 182, in startup
+    server = await loop.create_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\base_events.py", line 1572, in create_server
+    sock.bind(sa)
+OverflowError: bind(): port must be 0-65535.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\starlette\routing.py", line 668, in lifespan
+    await receive()
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\fastapi\telemetry\_runtime.py", line 214, in wrapped_receive
+    message = await receive()
+              ^^^^^^^^^^^^^^^
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\lifespan\on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\queues.py", line 158, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+Traceback (most recent call last):
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\run.py", line 73, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\run.py", line 68, in main
+    uvicorn.run("app.main:app", host=args.host, port=args.port, workers=1)
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\main.py", line 643, in run
+    server.run()
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\server.py", line 90, in serve
+    await self._serve(sockets)
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "C:\Users\forzy\Documents\Codex\2026-12-02\02-12-2026-17-23-3\outputs\toxic-chat\.venv\Lib\site-packages\uvicorn\server.py", line 182, in startup
+    server = await loop.create_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\asyncio\base_events.py", line 1572, in create_server
+    sock.bind(sa)
+OverflowError: bind(): port must be 0-65535.
+
+PORT 0 SOCKET CHECK: bind((127.0.0.1, 0)) assigned the actual ephemeral port 60695.
+BEFORE PORT ZERO COMMAND: .venv\Scripts\python.exe run.py --port 0 --no-browser
+BEFORE PORT ZERO RESULT: still running after 15s; owned test server terminated=True
+BEFORE PORT ZERO STDOUT:
+
+Тихо — чат с фильтрацией сообщений
+http://127.0.0.1:0
+Остановка: Ctrl+C
+
+BEFORE PORT ZERO STDERR:
+INFO:     Started server process [18092]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52904 (Press CTRL+C to quit)
+
+
+AFTER COMMAND: .venv\Scripts\python.exe run.py --port 0 --no-browser
+AFTER EXIT CODE: 2
+AFTER STDOUT:
+
+AFTER STDERR:
+usage: run.py [-h] [--host HOST] [--port PORT] [--no-browser]
+run.py: error: argument --port: Порт должен быть в диапазоне от 1 до 65535
+
+AFTER COMMAND: .venv\Scripts\python.exe run.py --port 65536 --no-browser
+AFTER EXIT CODE: 2
+AFTER STDOUT:
+
+AFTER STDERR:
+usage: run.py [-h] [--host HOST] [--port PORT] [--no-browser]
+run.py: error: argument --port: Порт должен быть в диапазоне от 1 до 65535
