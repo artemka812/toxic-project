@@ -22,6 +22,8 @@ def test_catalog_is_substantial_and_unambiguous():
     "суки", "сукой", "блядь", "блядский", "пиздец", "пиздой", "хуями", "ебать",
     "fucking", "fucked", "shit", "bullshit", "asshole",
     "су\u200bка", "ｆｕｃｋ", "suka", "blyad",
+    "залупхуй", "zalupaHUY", "ЗАЛУПАААХУЙЙЙ", "pidar", "pidarazz", "kotakpas",
+    "пидар", "пидараз", "p1dar", "p.i.d.a.r.a.zz", "котакпас", "kotakbas",
     "с" + "у" * 200 + "ка", "сук" + "а" * 100,
 ])
 def test_profanity_and_obfuscation_masks_entire_original_span(dictionary, word):
@@ -42,6 +44,7 @@ def test_direct_threats_block(dictionary, text):
 @pytest.mark.parametrize("text", [
     "страхуй", "подстрахуй", "страховка", "рубля", "корабля", "бляха", "бляшка",
     "учебник", "мебель", "хулиган", "скипидар", "команда", "Scunthorpe",
+    "скипидарный", "Запах скипидара", "Корабль застрахуй.",
     "assessment", "class", "assistant", "Привет, начинаем в 16:00?",
     "мать", "твою", "her", "the book is on the table", "****", "а" * 500,
     "Check the oil dipstick.", "Check the oil dipsticks.",
