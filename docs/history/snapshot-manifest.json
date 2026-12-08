@@ -1,0 +1,66 @@
+{
+  "format_version": 1,
+  "audited_on": "2026-12-08",
+  "time_zone": "Asia/Karachi",
+  "utc_offset": "+05:00",
+  "source_archives_are_local": true,
+  "source_archives_included_in_repository": false,
+  "archive_databases_copied_into_repository_for_this_history": false,
+  "metadata_limitations": "Даты получены из локальных метаданных файлов Windows. Они могут меняться при копировании и не доказывают время написания кода. SHA256 идентифицирует проверенные байты, но не подтверждает их возраст.",
+  "git_history": "Git подключён 8 декабря 2026 года. Коммиты датированы 8 декабря; даты архивов не выдаются за даты Git-коммитов.",
+  "snapshots": [
+    {
+      "source_local_filename": "toxic-chat.zip",
+      "sha256": "dff375bd4defae40d4595d7af65ee968b7a68d4c9ce2e004d70ced4e7875066d",
+      "bytes": 58882,
+      "archive_entries": 57,
+      "file_entries": 57,
+      "directory_entries": 0,
+      "local_file_metadata": {
+        "creation_time_utc": "2026-12-02T12:48:24.1951201Z",
+        "creation_time_in_time_zone": "2026-12-02T17:48:24.1951201+05:00",
+        "last_write_time_utc": "2026-12-02T12:48:24.2530265Z"
+      },
+      "stage": "Базовый общий чат: аккаунты, роли, WebSocket, история, журнал и редактирование правил. Начальный словарь: 3 правила (2 MASK, 1 BLOCK).",
+      "readme_test_claim": {
+        "reported_date": "2026-12-02",
+        "passed_tests": 60,
+        "source_archive_entry": "toxic-chat/README.md",
+        "rerun_during_history_audit": false
+      },
+      "database_in_archive": false
+    },
+    {
+      "source_local_filename": "toxic-chat-autofilter.zip",
+      "sha256": "1df5029c4df097feff22fa2a951d73de6b65abded7507a3d403deb9fd8a5ed70",
+      "bytes": 149452,
+      "archive_entries": 60,
+      "file_entries": 60,
+      "directory_entries": 0,
+      "local_file_metadata": {
+        "creation_time_utc": "2026-12-02T20:01:43.6956152Z",
+        "creation_time_in_time_zone": "2026-12-03T01:01:43.6956152+05:00",
+        "last_write_time_utc": "2026-12-02T20:01:43.7456141Z"
+      },
+      "stage": "2699 правил (2602 MASK, 97 BLOCK), автоматическое дополнение словаря с сохранением правок модератора, распознавание обходов фильтра и страницы по 30 правил.",
+      "readme_test_claim": {
+        "reported_date": "2026-12-03",
+        "passed_tests": 130,
+        "source_archive_entry": "toxic-chat/README.md",
+        "rerun_during_history_audit": false
+      },
+      "database_in_archive": true,
+      "database_audit": {
+        "archive_entry": "toxic-chat/data/chat.db",
+        "bytes": 376832,
+        "method": "Только SELECT COUNT(*) из временной копии, открытой read-only; содержимое строк не читалось.",
+        "table_counts": {
+          "users": 0,
+          "sessions": 0,
+          "messages": 0,
+          "moderation_events": 0
+        }
+      }
+    }
+  ]
+}
