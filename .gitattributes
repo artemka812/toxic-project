@@ -6,8 +6,14 @@
 *.md text eol=lf
 *.txt text eol=lf
 *.yml text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.diff text eol=lf
 *.cmd text eol=crlf
 *.docx binary
 *.png binary
 *.pdf binary
 *.bundle binary
+docs/evidence/*.txt -whitespace
+docs/evidence/*.diff -whitespace
+docs/section5-6.md conflict-marker-size=32
