@@ -1,7 +1,15 @@
 import asyncio
+from contextlib import closing
 from dataclasses import dataclass, field
+import logging
 
 from fastapi import WebSocket
+from starlette.concurrency import run_in_threadpool
+
+from app.database import connect
+from app.utils import utc_now
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -15,8 +23,9 @@ class Client:
 class ConnectionManager:
     """Соединения одного процесса. Отдельная блокировка защищает отправку в сокет."""
 
-    def __init__(self):
+    def __init__(self, database_path=None):
         self.clients: dict[WebSocket, Client] = {}
+        self.database_path = database_path
 
     @property
     def online(self):
@@ -56,7 +65,42 @@ class ConnectionManager:
         await self._broadcast({"type": "presence", "online": self.online})
 
     async def _broadcast(self, payload: dict):
-        await asyncio.gather(*(self.send(client, payload) for client in list(self.clients.values())))
+        clients = list(self.clients.values())
+        if self.database_path is not None and clients:
+            tokens = tuple({client.token for client in clients})
+            try:
+                active = await run_in_threadpool(self._active_sessions, tokens)
+            except Exception:
+                # Публикация уже сохранена. Сбой проверки получателей должен
+                # прекратить доставку, не превращая успешный HTTP-ответ в 500.
+                logger.warning("Рассылка отменена: не удалось проверить сеансы получателей", exc_info=True)
+                active = set()
+            expired = [client for client in clients if (client.token, client.user_id) not in active]
+            await asyncio.gather(*(self._close_expired(client) for client in expired))
+            clients = [client for client in clients if (client.token, client.user_id) in active]
+        if payload.get("type") == "presence":
+            payload = {**payload, "online": self.online}
+        await asyncio.gather(*(self.send(client, payload) for client in clients))
+
+    def _active_sessions(self, tokens) -> set[tuple[str, int]]:
+        placeholders = ",".join("?" for _ in tokens)
+        with closing(connect(self.database_path)) as conn:
+            rows = conn.execute(
+                "SELECT s.token, s.user_id FROM sessions s JOIN users u ON u.id = s.user_id "
+                "WHERE s.expires_at > ? AND s.token IN (" + placeholders + ")",
+                (utc_now(), *tokens),
+            ).fetchall()
+        return {(row["token"], row["user_id"]) for row in rows}
+
+    async def _close_expired(self, client: Client):
+        self.clients.pop(client.websocket, None)
+        try:
+            async with client.send_lock:
+                await asyncio.wait_for(
+                    client.websocket.close(code=1008, reason="Сеанс завершён"), timeout=0.25
+                )
+        except Exception:
+            pass
 
     async def close_session(self, token: str):
         for client in list(self.clients.values()):

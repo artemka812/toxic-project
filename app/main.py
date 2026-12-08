@@ -44,7 +44,7 @@ def create_app(database_path=None) -> FastAPI:
         version="1.0.0", lifespan=lifespan,
     )
     application.state.database_path = db_path
-    application.state.hub = ConnectionManager()
+    application.state.hub = ConnectionManager(db_path)
     application.add_middleware(RequestSafetyMiddleware)
 
     @application.exception_handler(InputError)
